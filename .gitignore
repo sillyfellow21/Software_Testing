@@ -6,5 +6,6 @@ node_modules/
 **/reports/*.html
 **/reports/*.xml
 **/newman/*.html
+!petstore-api/newman/report.html
 Thumbs.db
 .DS_Store
