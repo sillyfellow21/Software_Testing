@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+**/reports/*.html
+**/reports/*.xml
+**/newman/*.html
+Thumbs.db
+.DS_Store

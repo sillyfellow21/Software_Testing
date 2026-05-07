@@ -1,0 +1,32 @@
+name: petstore-api-ci
+on:
+  push:
+    paths:
+      - "petstore-api/**"
+      - ".github/workflows/petstore-api-ci.yml"
+  pull_request:
+    paths:
+      - "petstore-api/**"
+      - ".github/workflows/petstore-api-ci.yml"
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: petstore-api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: python -m pip install -r requirements.txt
+      - run: npm install -g newman newman-reporter-htmlextra
+      - run: newman run postman/petstore_collection.json -e postman/petstore_environment.json -r cli,htmlextra --reporter-htmlextra-export newman/report.html
+      - run: pytest -q
+      - uses: actions/upload-artifact@v4
+        with:
+          name: petstore-newman-report
+          path: petstore-api/newman/report.html

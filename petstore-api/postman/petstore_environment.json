@@ -1,0 +1,6 @@
+{
+  "name": "Petstore",
+  "values": [
+    { "key": "baseUrl", "value": "https://petstore.swagger.io/v2", "enabled": true }
+  ]
+}

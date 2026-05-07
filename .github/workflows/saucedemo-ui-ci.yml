@@ -1,0 +1,27 @@
+name: saucedemo-ui-ci
+on:
+  push:
+    paths:
+      - "saucedemo-ui/**"
+      - ".github/workflows/saucedemo-ui-ci.yml"
+  pull_request:
+    paths:
+      - "saucedemo-ui/**"
+      - ".github/workflows/saucedemo-ui-ci.yml"
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: saucedemo-ui
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -r requirements.txt
+      - run: pytest -q --html=reports/pytest-report.html --self-contained-html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: saucedemo-ui-report
+          path: saucedemo-ui/reports/pytest-report.html
